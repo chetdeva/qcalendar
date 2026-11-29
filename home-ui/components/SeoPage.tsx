@@ -35,7 +35,7 @@ export default function SeoPage({ p }: { p: SeoPageData }) {
           <h2>What a class looks like</h2>
           <ol>{p.lesson.map((l) => <li key={l}>{l}</li>)}</ol>
           <h2>Cost</h2>
-          <p>{plan ? `${p.short}: ${plan.monthly} a month for 15 one-hour classes (${plan.perClass} each). ` : ''}{pricing.note}</p>
+          <p>{plan ? `${p.short}: ${plan.monthly} a month for 15 one-hour classes. ` : ''}{pricing.note}</p>
           <h2>Questions parents ask</h2>
           <dl>{[...p.faq, homeFaq[0]].map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
           <h2>More ways we help</h2>

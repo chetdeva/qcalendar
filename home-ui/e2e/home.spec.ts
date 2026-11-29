@@ -352,6 +352,7 @@ test('elementary and middle school tutoring pages show grade topics and worked e
       await expect(page.getByRole('heading', { name: `Grade ${grade}`, exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { name: `Worked example: ${example}` })).toBeVisible();
+    if (slug !== 'grades-3-5') await expect(page.getByRole('heading', { name: 'Why this stage is hard' })).toBeVisible();
     await expect(page.getByText(answer, { exact: false })).toBeVisible();
   }
 });

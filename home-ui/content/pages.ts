@@ -61,9 +61,15 @@ export const pages: SeoPageData[] = [
     h1: 'Online math tutoring for Grades 6–8',
     intro: 'Book a free first class for live 1:1 online math tutoring in Grades 6–8. Your child can get help with Common Core ratios and equations, build pre-algebra skills, or work on Algebra 1 if they take it early. We start with what they’re learning at school and revisit earlier skills as needed.',
     gradeTopics: [
-      { grade: 6, description: 'Build ratio and unit-rate skills with tables and number lines, make sense of negative numbers, and write simple expressions.' },
-      { grade: 7, description: 'Use proportional relationships to solve percent problems, practice operations with signed numbers, and solve equations and inequalities.' },
-      { grade: 8, description: 'Connect linear equations to graphs, compare rates of change, and work with exponents and the Pythagorean theorem. We also support students taking Algebra 1 early.' },
+      { grade: 6, description: 'Build ratio and unit-rate skills with tables and number lines, divide fractions, make sense of negative numbers, write simple expressions, and find area and volume. We also cover mean and median.' },
+      { grade: 7, description: 'Use proportional relationships to solve percent problems, practice operations with signed numbers, and solve equations and inequalities. In geometry we work on angles, circles, area and volume, and we introduce probability.' },
+      { grade: 8, description: 'Connect linear equations to graphs, compare rates of change, solve systems of equations, and work with exponents, transformations and the Pythagorean theorem. This is the pre-algebra year, and we also support students taking Algebra 1 early.' },
+    ],
+    challenges: [
+      'New kinds of numbers. Negative numbers, fractions and percents all arrive within a couple of years, and each comes with its own set of rules.',
+      'Ratios and proportions. Many children can find an answer but cannot say why it works, so a slightly different question stops them.',
+      'Letters in place of numbers. Variables and equations are the first real algebra, and a child who memorized steps can lose the thread.',
+      'Gaps that add up. A shaky idea about fractions in 5th grade can show up again as a problem with ratios in 7th and with equations in 8th.',
     ],
     example: {
       title: 'Worked example: solving a ratio with a double number line',
@@ -74,11 +80,17 @@ export const pages: SeoPageData[] = [
         'Read the aligned values: 9 servings need 6 cups. Tripling the servings triples the oats and keeps the recipe in proportion.',
       ],
     },
-    who: ['Students whose math grades dropped after elementary school', 'Kids who need pre-algebra confidence before 8th or 9th grade', 'Learners aiming for advanced math or competitions'],
+    who: ['Students whose math grades dropped after elementary school', 'Kids who need pre-algebra confidence before 8th or 9th grade', 'Children who can follow the lesson in class but get stuck on homework', 'Students preparing for a state math test or a unit test', 'Learners aiming for advanced math or competitions'],
     lesson: ['Quick diagnostic questions to see what is solid', 'The “why” of the new topic shown on graphs and diagrams', 'Practice problems that rise in difficulty', 'Test-prep and homework help when a deadline is near'],
     faq: [
       { q: 'My child is behind on earlier topics. Can you go back?', a: 'Yes. Most middle schoolers need a mix of catching up and keeping up with the class, and the plan covers both.' },
       { q: 'Do you teach Algebra 1 in 8th grade?', a: 'Yes, for students who take it early, along with pre-algebra for everyone else.' },
+      { q: 'What is pre-algebra?', a: 'It is the set of skills a student needs before Algebra 1: negative numbers, fractions and percents, ratios, expressions, and solving simple equations. Schools teach it across Grades 6 to 8, and we follow whichever course your child takes.' },
+      { q: 'My child did well in elementary school but is struggling now. Why?', a: 'Middle school adds abstract ideas such as negative numbers and variables, and the pace is faster. Most children need a few classes to firm up those foundations, and then the current unit starts to make sense.' },
+      { q: 'Can you help with this week’s homework?', a: 'Yes. Share the assignment at the start of the class and we use it to teach the method, so your child can do the next problem alone.' },
+      { q: 'Do you follow my child’s school textbook?', a: 'Yes. Tell us the course, the textbook and any upcoming tests on the booking form, and the classes follow what is happening at school.' },
+      { q: 'Can you help before a state math test?', a: 'Yes. Tell us your state and the test date on the booking form, and we plan the classes around the topics and question types your child will see.' },
+      { q: 'How often should we meet?', a: 'Classes are one hour. Most families start with one or two a week and add a class before a big test. We adjust as your child’s confidence grows.' },
     ],
   },
   {

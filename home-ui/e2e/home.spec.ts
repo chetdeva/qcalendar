@@ -341,9 +341,10 @@ test('elementary and middle school tutoring pages show grade topics and worked e
   for (const [slug, grades, example, answer] of [
     ['grades-3-5', [3, 4, 5], 'adding fractions with fraction bars', '3/4 cup'],
     ['grades-6-8', [6, 7, 8], 'solving a ratio with a double number line', '9 servings need 6 cups'],
+    ['grades-9-10', [9, 10], 'a two-column geometry proof', 'AEC = BED'],
   ] as const) {
     await page.goto(`/math-tutoring/${slug}`);
-    const band = `Grades ${grades[0]}–${grades[2]}`;
+    const band = `Grades ${grades[0]}–${grades.at(-1)}`;
     await expect(page).toHaveTitle(`Online Math Tutoring for ${band} | Quanttoria`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Online math tutoring for ${band}`);
     await expect(page.locator('.seo .lede')).toContainText('free first class');

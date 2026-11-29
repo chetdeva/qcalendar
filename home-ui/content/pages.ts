@@ -4,6 +4,7 @@ export type SeoPageData = {
   slug: string; short: string; title: string; description: string; h1: string; intro: string;
   who: string[]; lesson: string[]; faq: Faq[]; plan?: 0 | 1 | 2; // index into pricing.plans, for grade pages
   linkLabel?: string;
+  challenges?: string[];
   gradeTopics?: { grade: number; description: string }[];
   example?: { title: string; question: string; steps: string[] };
   relatedTutoring?: { description: string; slug: string; label: string };
@@ -86,10 +87,35 @@ export const pages: SeoPageData[] = [
     title: 'Online Math Tutoring for Grades 9–10 | Quanttoria',
     description: 'Live 1:1 online math tutoring for 9th and 10th graders in Algebra 1, Geometry, and Algebra 2. Get help with equations, functions, and proofs.',
     h1: 'Online math tutoring for Grades 9–10',
-    intro: 'Get live 1:1 online math tutoring for 9th and 10th grade in Algebra 1, Geometry, or Algebra 2. Bring a current assignment or an upcoming test topic, and we’ll work through equations, functions, or proofs at your child’s pace.',
-    who: ['Students in Algebra 1, Geometry or Algebra 2 who want a stronger grade', 'Teens planning AP Calculus or AP Statistics in 11th or 12th grade', 'Students preparing for math contests'],
-    lesson: ['Review of the current school unit', 'Worked examples where the student leads and the teacher guides', 'Exam-style questions with feedback on reasoning, not just answers', 'A study plan for the next two weeks'],
+    intro: 'Book a free first class for live 1:1 online math tutoring in Grades 9–10, covering Algebra 1, Geometry, and Algebra 2. Bring a current assignment or an upcoming test topic, and we’ll work through equations, functions, or proofs at your child’s pace.',
+    who: ['Students in Algebra 1, Geometry or Algebra 2 who want a stronger grade', 'Teens whose homework now takes twice as long as it did in middle school', 'Students who understand the lesson in class but freeze on tests', 'Teens planning AP Calculus or AP Statistics in 11th or 12th grade', 'Students preparing for the PSAT, the SAT or math contests'],
+    challenges: [
+      'The jump from arithmetic to algebra. Middle school math is mostly about calculating. In high school, students work with variables and relationships, and steps that were memorized stop working.',
+      'Proofs. Geometry asks students to explain why something is true, one reason at a time. Many have never written mathematical reasoning before.',
+      'Old gaps. Fractions, negative numbers and the order of operations need to be solid for Algebra 1. If they are not, the new work keeps breaking in the same places.',
+      'A fast pace. A high school course covers a full year of content with little time to revisit. One missed idea in September can hold back a unit in November.',
+    ],
+    gradeTopics: [
+      { grade: 9, description: 'Most 9th graders take Algebra 1; some schools use Geometry or Integrated Math 1. We cover linear equations and inequalities, functions and graphs, systems of equations, exponent rules, factoring, and an introduction to quadratics, with word problems throughout.' },
+      { grade: 10, description: 'Most 10th graders take Geometry; students on an earlier track take Algebra 2. In Geometry we work on angle and triangle theorems, congruence and similarity, right triangles and trigonometry, circles, coordinate geometry and proofs. In Algebra 2 we cover quadratics, polynomials, rational expressions and exponential functions.' },
+    ],
+    lesson: ['Review of the current school unit, using your child’s own homework or textbook', 'Worked examples where the student leads and the teacher guides', 'Exam-style questions with feedback on reasoning, not just answers', 'A study plan for the next two weeks'],
+    example: {
+      title: 'Worked example: a two-column geometry proof',
+      question: 'Lines AB and CD cross at point E. Prove that angle AEC equals angle BED (vertical angles).',
+      steps: [
+        'Reason 1: angles AEC and CEB lie on a straight line, so they add up to 180°. Write AEC + CEB = 180°.',
+        'Reason 2: angles CEB and BED also lie on a straight line, so CEB + BED = 180°.',
+        'Both sums equal 180°, so AEC + CEB = CEB + BED. Subtract the shared angle CEB from both sides to get AEC = BED, which is what we set out to prove.',
+      ],
+    },
     faq: [
+      { q: 'Which courses do you cover?', a: 'Algebra 1, Geometry, Integrated Math and Algebra 2, following Common Core and your state’s standards. Tell us your child’s course and textbook on the booking form so the first class uses their real work.' },
+      { q: 'My child is behind from earlier grades. Is it too late to catch up?', a: 'No. We start by finding the exact skill that is missing, often fractions, negative numbers or solving equations, and rebuild from there while keeping up with the current unit.' },
+      { q: 'Can you help with geometry proofs?', a: 'Yes. We start with what a proof is for, then practice setting out one reason per step until your child can begin a proof without a model to copy.' },
+      { q: 'How often should we meet?', a: 'Classes are one hour. Most families start with one or two a week and add a class before a big test. We adjust as your child’s confidence grows.' },
+      { q: 'Do you follow my child’s school textbook?', a: 'Yes. Share the current unit, the textbook and any upcoming test dates, and the classes follow what is happening at school.' },
+      { q: 'Can you help with PSAT or SAT math?', a: 'Yes. Both lean heavily on Algebra 1 and Geometry, so we can add timed practice on those topics to regular classes. Tell us the test date on the booking form.' },
       { q: 'Do you teach AP Calculus?', a: 'Grades 9 and 10 build the foundation for it. We map the path from Algebra 2 and Precalculus toward AP Calculus and AP Statistics.' },
       { q: 'Can you help right before a test?', a: 'Yes. Tell us the date on the booking form and we plan the classes around it.' },
     ],

@@ -35,6 +35,12 @@ export default function SeoPage({ p }: { p: SeoPageData }) {
           )}
           <h2>Who this is for</h2>
           <ul>{p.who.map((w) => <li key={w}>{w}</li>)}</ul>
+          {p.challenges && (
+            <section>
+              <h2>Why this stage is hard</h2>
+              <ul>{p.challenges.map((c) => <li key={c}>{c}</li>)}</ul>
+            </section>
+          )}
           {p.gradeTopics && (
             <section>
               <h2>What students work on by grade</h2>

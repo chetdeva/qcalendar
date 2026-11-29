@@ -374,8 +374,20 @@ test.describe('teacher dashboard', () => {
 });
 
 test.describe('admin and layout', () => {
+  test('an admin\'s dashboard is the admin portal; the student and teacher views are opened from the avatar menu', async ({ context, request }) => {
+    const page = await openPage(context, await seed(request, 'admin', 'Ada Admin'), '/?view=student');
+    const home = await page.request.get('/', { maxRedirects: 0 }); // the front page sends an admin to the portal
+    expect(home.status()).toBe(307);
+    expect(home.headers()['location']).toBe('http://localhost:58765/admin/teachers');
+    await page.goto('/?view=student');
+    await expect(page.getByRole('navigation', { name: 'Dashboard view' })).toBeVisible();
+    await page.locator('.qh-me summary').click();
+    await expect(page.getByRole('link', { name: 'View as student' })).toHaveAttribute('href', /\/\?view=student$/);
+    await expect(page.getByRole('link', { name: 'View as teacher' })).toHaveAttribute('href', /\/\?view=teacher$/);
+  });
+
   test('an admin sees the switch and can look at either dashboard', async ({ context, request }) => {
-    const page = await openPage(context, await seed(request, 'admin', 'Ada Admin'));
+    const page = await openPage(context, await seed(request, 'admin', 'Ada Admin'), '/?view=student');
     const switcher = page.getByRole('navigation', { name: 'Dashboard view' });
     await expect(switcher.getByRole('link', { name: 'Student' })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Welcome back');

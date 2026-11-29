@@ -87,11 +87,12 @@ test('after paying, the student sees 15 classes, their renewal date, and can can
   await expect(page.getByRole('button', { name: 'Cancel plan' })).toHaveCount(0);
 });
 
-test('teachers have nothing to pay', async ({ page, request }) => {
+test('teachers have no billing page: they are sent to their account, with no plans or trial prompts', async ({ page, request }) => {
   await seedUser(request, { email: 'teach@example.test', password: 'teach-password-1', role: 'teacher' });
   await logInAs(page, { email: 'teach@example.test', password: 'teach-password-1' });
   await page.goto('/billing');
-  await expect(page.getByText('Billing is for students.')).toBeVisible();
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page.getByText(/Plan & billing|Subscribe|free trial|free class/i)).toHaveCount(0);
 });
 
 test('students get a Billing link in the profile menu; teachers do not', async ({ page, request }) => {

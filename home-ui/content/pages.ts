@@ -1,13 +1,18 @@
 // Landing pages for the searches parents actually make: one per grade band and one per goal. Each has its own copy.
 export type Faq = { q: string; a: string };
 export type SeoPageData = {
-  slug: string; kind: 'grade' | 'goal'; short: string; title: string; description: string; h1: string; intro: string;
+  slug: string; short: string; title: string; description: string; h1: string; intro: string;
   who: string[]; lesson: string[]; faq: Faq[]; plan?: 0 | 1 | 2; // index into pricing.plans, for grade pages
+  linkLabel?: string;
+  gradeTopics?: { grade: number; description: string }[];
+  example?: { title: string; question: string; steps: string[] };
+  relatedTutoring?: { description: string; slug: string; label: string };
 };
 
 export const pages: SeoPageData[] = [
   {
-    slug: 'grades-1-2', kind: 'grade', short: 'Grades 1–2', plan: 0,
+    slug: 'grades-1-2', short: 'Grades 1–2', plan: 0,
+    linkLabel: 'Math Tutoring for Grades 1–2',
     title: 'Online Math Coach for Grades 1-2 | Quanttoria',
     description: '1-on-1 online math coaching for 1st and 2nd graders: number sense, addition, subtraction and place value taught with pictures and play. First class free.',
     h1: 'Online math coaching for Grades 1–2',
@@ -20,11 +25,26 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'grades-3-5', kind: 'grade', short: 'Grades 3–5', plan: 0,
-    title: 'Online Math Coach for Grades 3-5 | Quanttoria',
-    description: '1-on-1 online math coaching for 3rd to 5th graders: multiplication, division, fractions and word problems, aligned with Common Core. First class free.',
-    h1: 'Online math coaching for Grades 3–5',
-    intro: 'This is where fractions, multiplication and word problems arrive, and where many children first decide they are “bad at math”. We make fractions and logic visual so they stick.',
+    slug: 'grades-3-5', short: 'Grades 3–5', plan: 0,
+    linkLabel: 'Math Tutoring for Grades 3–5',
+    title: 'Online Math Tutoring for Grades 3–5 | Quanttoria',
+    description: 'Live 1:1 online math tutoring for 3rd through 5th grade. Get Common Core help with multiplication, division, fractions, and word problems. First class free.',
+    h1: 'Online math tutoring for Grades 3–5',
+    intro: 'Book a free first class for live 1:1 online math tutoring in Grades 3–5. We use pictures and step-by-step practice to help your child make sense of multiplication, division, fractions, and word problems from their Common Core schoolwork.',
+    gradeTopics: [
+      { grade: 3, description: 'Use arrays to understand multiplication and division, place simple fractions on a number line, and draw models for word problems.' },
+      { grade: 4, description: 'Use area models for multi-digit multiplication and fraction bars to compare fractions and find equivalent fractions.' },
+      { grade: 5, description: 'Add and subtract fractions with different denominators, work with decimals, and break multi-step word problems into smaller questions.' },
+    ],
+    example: {
+      title: 'Worked example: adding fractions with fraction bars',
+      question: 'You drink 1/2 cup of water, then another 1/4 cup. How much did you drink altogether?',
+      steps: [
+        'Draw two bars of equal length. Each full bar represents one cup.',
+        'Split the first bar into two equal parts and shade one. Split that shaded half in two again to see that 1/2 is the same as 2/4.',
+        'Split the second bar into four equal parts and shade one. Combine the shaded amounts: 2/4 + 1/4 = 3/4 cup.',
+      ],
+    },
     who: ['4th and 5th graders struggling with fractions or long division', 'Children who know the facts but freeze on word problems', 'Kids ready for more challenge than the classroom gives'],
     lesson: ['Review of last week’s homework, mistakes treated as clues', 'A visual model of the new idea, such as fraction bars or area diagrams', 'Word problems built step by step until your child can do them alone', 'A short note to you on what to practice'],
     faq: [
@@ -33,11 +53,26 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'grades-6-8', kind: 'grade', short: 'Grades 6–8', plan: 1,
-    title: 'Online Math Coach for Middle School (Grades 6-8) | Quanttoria',
-    description: '1-on-1 online math coaching for middle schoolers: ratios, pre-algebra and equations explained visually so algebra feels manageable. First class free.',
-    h1: 'Online math coaching for Grades 6–8',
-    intro: 'Middle school math moves fast: ratios, negative numbers, equations and the first real algebra. A child who missed one idea in 5th grade can feel lost by 7th. We find the gap and close it.',
+    slug: 'grades-6-8', short: 'Grades 6–8', plan: 1,
+    linkLabel: 'Middle School Math Tutoring',
+    title: 'Online Math Tutoring for Grades 6–8 | Quanttoria',
+    description: 'Live 1:1 online math tutoring for Grades 6–8. Get help with Common Core ratios, pre-algebra, equations, or early Algebra 1. Book a free first class.',
+    h1: 'Online math tutoring for Grades 6–8',
+    intro: 'Book a free first class for live 1:1 online math tutoring in Grades 6–8. Your child can get help with Common Core ratios and equations, build pre-algebra skills, or work on Algebra 1 if they take it early. We start with what they’re learning at school and revisit earlier skills as needed.',
+    gradeTopics: [
+      { grade: 6, description: 'Build ratio and unit-rate skills with tables and number lines, make sense of negative numbers, and write simple expressions.' },
+      { grade: 7, description: 'Use proportional relationships to solve percent problems, practice operations with signed numbers, and solve equations and inequalities.' },
+      { grade: 8, description: 'Connect linear equations to graphs, compare rates of change, and work with exponents and the Pythagorean theorem. We also support students taking Algebra 1 early.' },
+    ],
+    example: {
+      title: 'Worked example: solving a ratio with a double number line',
+      question: 'A recipe uses 2 cups of oats for 3 servings. How many cups do you need for 9 servings?',
+      steps: [
+        'Draw two number lines, one for servings and one for cups of oats. Line up 0 with 0, then line up 3 servings with 2 cups.',
+        'Keep the spacing equal as you mark 3, 6, and 9 servings on the first line and 2, 4, and 6 cups directly below them.',
+        'Read the aligned values: 9 servings need 6 cups. Tripling the servings triples the oats and keeps the recipe in proportion.',
+      ],
+    },
     who: ['Students whose math grades dropped after elementary school', 'Kids who need pre-algebra confidence before 8th or 9th grade', 'Learners aiming for advanced math or competitions'],
     lesson: ['Quick diagnostic questions to see what is solid', 'The “why” of the new topic shown on graphs and diagrams', 'Practice problems that rise in difficulty', 'Test-prep and homework help when a deadline is near'],
     faq: [
@@ -46,11 +81,12 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'grades-9-10', kind: 'grade', short: 'Grades 9–10', plan: 2,
-    title: 'Online Math Coach for High School (Grades 9-10) | Quanttoria',
-    description: '1-on-1 online math coaching for 9th and 10th graders: Algebra 1, Geometry and Algebra 2 with clear explanations, plus a path to AP Calculus.',
-    h1: 'Online math coaching for Grades 9–10',
-    intro: 'Algebra and geometry in high school decide which math paths stay open. We teach proofs, functions and equations so students understand them, not just pass the next test.',
+    slug: 'grades-9-10', short: 'Grades 9–10', plan: 2,
+    linkLabel: 'High School Math Tutoring for Grades 9–10',
+    title: 'Online Math Tutoring for Grades 9–10 | Quanttoria',
+    description: 'Live 1:1 online math tutoring for 9th and 10th graders in Algebra 1, Geometry, and Algebra 2. Get help with equations, functions, and proofs.',
+    h1: 'Online math tutoring for Grades 9–10',
+    intro: 'Get live 1:1 online math tutoring for 9th and 10th grade in Algebra 1, Geometry, or Algebra 2. Bring a current assignment or an upcoming test topic, and we’ll work through equations, functions, or proofs at your child’s pace.',
     who: ['Students in Algebra 1, Geometry or Algebra 2 who want a stronger grade', 'Teens planning AP Calculus or AP Statistics in 11th or 12th grade', 'Students preparing for math contests'],
     lesson: ['Review of the current school unit', 'Worked examples where the student leads and the teacher guides', 'Exam-style questions with feedback on reasoning, not just answers', 'A study plan for the next two weeks'],
     faq: [
@@ -59,11 +95,16 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'closing-gaps', kind: 'goal', short: 'Closing gaps',
+    slug: 'closing-gaps', short: 'Closing gaps',
     title: 'Math Coach to Close Learning Gaps | Quanttoria',
     description: 'Is your child behind in math? Our 1-on-1 online coach finds the missing skills, fills them in order and gets your child back on track.',
     h1: 'Closing gaps in your child’s math',
     intro: 'Math builds on itself, so one missing idea quietly breaks the next five. We find the exact point where understanding stopped and rebuild from there, at your child’s pace.',
+    relatedTutoring: {
+      description: 'In Grades 6–8, gaps in fractions or signed numbers can make ratios and equations harder. See how we rebuild those skills in',
+      slug: 'grades-6-8',
+      label: 'middle school math tutoring',
+    },
     who: ['Children who say “I don’t get it” in class', 'Kids who changed schools or missed weeks of learning', 'Students whose grades fall even though they study'],
     lesson: ['A friendly diagnostic in the free class, no scores shared with the school', 'A short list of the gaps, in the order to fix them', 'Lessons that rebuild each idea with pictures first', 'Regular check-ins so you can see progress'],
     faq: [
@@ -72,7 +113,7 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'confidence-and-math-anxiety', kind: 'goal', short: 'Math anxiety',
+    slug: 'confidence-and-math-anxiety', short: 'Math anxiety',
     title: 'Math Anxiety Coach for Kids Online | Quanttoria',
     description: 'A patient 1-on-1 online coach for children who fear math. We turn mistakes into clues and rebuild confidence one small win at a time.',
     h1: 'Help for kids who are anxious about math',
@@ -85,7 +126,7 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'math-olympiad-coaching', kind: 'goal', short: 'Olympiad coaching',
+    slug: 'math-olympiad-coaching', short: 'Olympiad coaching',
     title: 'Math Olympiad Coaching for Kids Online | Quanttoria',
     description: '1-on-1 online coaching for kids preparing for math competitions such as MATHCOUNTS and AMC 8: problem-solving strategies, not memorized tricks.',
     h1: 'Math Olympiad and competition coaching',
@@ -98,11 +139,16 @@ export const pages: SeoPageData[] = [
     ],
   },
   {
-    slug: 'common-core-math-help', kind: 'goal', short: 'Common Core help',
+    slug: 'common-core-math-help', short: 'Common Core help',
     title: 'Common Core Math Help for Parents and Kids | Quanttoria',
     description: 'Confused by your child’s Common Core math homework? A 1-on-1 online coach explains the methods so your child and you understand them.',
     h1: 'Common Core math help',
     intro: 'Number bonds, area models and “friendly numbers” can look strange to parents who learned another way. The ideas are sound once explained. We teach your child the school method and the reasoning behind it, so homework stops being a fight.',
+    relatedTutoring: {
+      description: 'In Grades 6–8, we use ratio tables, number lines, and graphs to explain proportions and equations. See what students cover in',
+      slug: 'grades-6-8',
+      label: 'middle school math tutoring',
+    },
     who: ['Parents who can’t follow their child’s homework', 'Children who get answers by the old method but lose marks for “showing the strategy”', 'Families who want school and coaching to agree'],
     lesson: ['Your child’s actual homework as the starting point', 'The school’s method explained step by step with pictures', 'A comparison with the shortcut, so both make sense', 'A one-page note for you on how to help at home'],
     faq: [

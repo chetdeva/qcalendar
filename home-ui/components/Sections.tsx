@@ -227,13 +227,13 @@ export function Faq() {
   );
 }
 
-export function Blogs() {
+export function TutoringLinks() {
   return (
     <section id="blogs" className="sec sec-white">
       <div className="wrap stack">
-        <Head pill="Blogs" title="Guides by grade and goal" intro="Pick your child’s grade or what you want help with." tone="sky" />
-        <nav aria-label="Coaching by grade and goal" className="seo-links">
-          {pages.map((p) => <a key={p.slug} href={`/math-tutoring/${p.slug}`}>{p.kind === 'grade' ? `Math coach, ${p.short}` : p.short}</a>)}
+        <Head pill="Math Tutoring" title="Tutoring by grade and goal" intro="Pick your child’s grade or what you want help with." tone="sky" />
+        <nav aria-label="Tutoring by grade and goal" className="seo-links">
+          {pages.map((p) => <a key={p.slug} href={`/math-tutoring/${p.slug}`}>{p.linkLabel ?? p.short}</a>)}
         </nav>
       </div>
     </section>

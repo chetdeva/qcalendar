@@ -1,7 +1,7 @@
 import BookingForm from '@/components/BookingForm';
 import Classroom from '@/components/Classroom';
 import JsonLd from '@/components/JsonLd';
-import { Blogs, Faq, Footer, Founder, Framework, Header, Hero, Reviews, Why } from '@/components/Sections';
+import { Faq, Footer, Founder, Framework, Header, Hero, Reviews, TutoringLinks, Why } from '@/components/Sections';
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
         <Founder />
         <Reviews />
         <Faq />
-        <Blogs />
+        <TutoringLinks />
         <BookingForm />
       </main>
       <Footer />

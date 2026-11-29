@@ -32,7 +32,7 @@ export const nav = [
   { label: 'Meet our founder', href: '#tutor' },
   { label: 'Why parents trust us', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'Blogs', href: '#blogs' },
+  { label: 'Math Tutoring', href: '#blogs' },
   { label: 'Contact', href: '#contact' },
 ];
 

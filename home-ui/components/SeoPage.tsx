@@ -30,16 +30,39 @@ export default function SeoPage({ p }: { p: SeoPageData }) {
         <section className="wrap legal seo">
           <h1>{p.h1}</h1>
           <p className="lede">{p.intro}</p>
+          {p.relatedTutoring && (
+            <p>{p.relatedTutoring.description} <a href={`/math-tutoring/${p.relatedTutoring.slug}`}>{p.relatedTutoring.label}</a>.</p>
+          )}
           <h2>Who this is for</h2>
           <ul>{p.who.map((w) => <li key={w}>{w}</li>)}</ul>
-          <h2>What a class looks like</h2>
-          <ol>{p.lesson.map((l) => <li key={l}>{l}</li>)}</ol>
+          {p.gradeTopics && (
+            <section>
+              <h2>What students work on by grade</h2>
+              {p.gradeTopics.map(({ grade, description }) => (
+                <div key={grade}>
+                  <h3>Grade {grade}</h3>
+                  <p>{description}</p>
+                </div>
+              ))}
+            </section>
+          )}
+          <section>
+            <h2>What a class looks like</h2>
+            <ol>{p.lesson.map((l) => <li key={l}>{l}</li>)}</ol>
+            {p.example && (
+              <>
+                <h3>{p.example.title}</h3>
+                <p>{p.example.question}</p>
+                <ol>{p.example.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+              </>
+            )}
+          </section>
           <h2>Cost</h2>
           <p>{plan ? `${p.short}: ${plan.monthly} a month for 15 one-hour classes. ` : ''}{pricing.note}</p>
           <h2>Questions parents ask</h2>
           <dl>{[...p.faq, homeFaq[0]].map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
           <h2>More ways we help</h2>
-          <ul className="seo-links">{others.map((o) => <li key={o.slug}><a href={`/math-tutoring/${o.slug}`}>{o.short}</a></li>)}</ul>
+          <ul className="seo-links">{others.map((o) => <li key={o.slug}><a href={`/math-tutoring/${o.slug}`}>{o.linkLabel ?? o.short}</a></li>)}</ul>
         </section>
         <BookingForm />
       </main>

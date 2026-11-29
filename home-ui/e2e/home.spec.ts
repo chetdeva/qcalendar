@@ -81,7 +81,7 @@ test('the FAQ shows no per-class price and no coach is called a tutor', async ({
   await expect(faq).not.toContainText(/\$20|about \$|20% off|From \$/);
   await expect(faq).toContainText('Our teachers have taught children with autism');
   const body = await page.locator('body').innerText();
-  expect(body).not.toMatch(/\btutor(s|ing)?\b/i);
+  expect(body).not.toMatch(/\btutors?\b/i);
   expect(body.toLowerCase()).toContain('premier 1:1 mathematical coaching');
   expect(body.toLowerCase()).toContain('usa and global maths curriculum coaching');
 });
@@ -305,12 +305,13 @@ test('"Book a free demo" animates on hover and press like the other primary butt
 
 const SEO_SLUGS = ['grades-1-2', 'grades-3-5', 'grades-6-8', 'grades-9-10', 'closing-gaps', 'confidence-and-math-anxiety', 'math-olympiad-coaching', 'common-core-math-help'];
 
-test('home has an FAQ, no price table, and a Blogs section linking to every grade and goal page', async ({ page }) => {
+test('home has an FAQ, no price table, and a Math Tutoring section linking to every grade and goal page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#faq details')).not.toHaveCount(0);
   await expect(page.locator('#faq .price')).toHaveCount(0);
-  await expect(page.locator('#faq .seo-links')).toHaveCount(0); // the grade and goal links moved to Blogs
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blogs' })).toHaveAttribute('href', '#blogs');
+  await expect(page.locator('#faq .seo-links')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Math Tutoring' })).toHaveAttribute('href', '#blogs');
+  await expect(page.getByRole('link', { name: 'Middle School Math Tutoring', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
   for (const s of SEO_SLUGS) await expect(page.locator(`#blogs a[href="/math-tutoring/${s}"]`)).toHaveCount(1);
   const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
   expect(JSON.parse(ld!)['@graph'].some((n: { '@type': string }) => n['@type'] === 'FAQPage')).toBe(true);
@@ -326,9 +327,30 @@ test('each grade and goal page has one H1, its own title, a booking form and val
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(`https://www.quanttoria.com/math-tutoring/${s}`);
     JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
     expect(await page.locator('body').innerText()).not.toMatch(/\bmaths\b|personalised/i);
+    if (s === 'closing-gaps' || s === 'common-core-math-help') {
+      await expect(page.locator('.seo p').getByRole('link', { name: 'middle school math tutoring', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
+    }
   }
   expect(titles.size).toBe(SEO_SLUGS.length);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const s of SEO_SLUGS) expect(sitemap).toContain(`/math-tutoring/${s}`);
   expect((await request.get('/math-tutoring/nope')).status()).toBe(404);
+});
+
+test('elementary and middle school tutoring pages show grade topics and worked examples', async ({ page }) => {
+  for (const [slug, grades, example, answer] of [
+    ['grades-3-5', [3, 4, 5], 'adding fractions with fraction bars', '3/4 cup'],
+    ['grades-6-8', [6, 7, 8], 'solving a ratio with a double number line', '9 servings need 6 cups'],
+  ] as const) {
+    await page.goto(`/math-tutoring/${slug}`);
+    const band = `Grades ${grades[0]}–${grades[2]}`;
+    await expect(page).toHaveTitle(`Online Math Tutoring for ${band} | Quanttoria`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Online math tutoring for ${band}`);
+    await expect(page.locator('.seo .lede')).toContainText('free first class');
+    for (const grade of grades) {
+      await expect(page.getByRole('heading', { name: `Grade ${grade}`, exact: true })).toBeVisible();
+    }
+    await expect(page.getByRole('heading', { name: `Worked example: ${example}` })).toBeVisible();
+    await expect(page.getByText(answer, { exact: false })).toBeVisible();
+  }
 });

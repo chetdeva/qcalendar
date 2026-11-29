@@ -222,6 +222,16 @@ export function Faq() {
         <div className="faq">
           {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Blogs() {
+  return (
+    <section id="blogs" className="sec sec-white">
+      <div className="wrap stack">
+        <Head pill="Blogs" title="Guides by grade and goal" intro="Pick your child’s grade or what you want help with." tone="sky" />
         <nav aria-label="Coaching by grade and goal" className="seo-links">
           {pages.map((p) => <a key={p.slug} href={`/math-tutoring/${p.slug}`}>{p.kind === 'grade' ? `Math coach, ${p.short}` : p.short}</a>)}
         </nav>

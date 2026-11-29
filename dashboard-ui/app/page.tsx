@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { usersUiUrl } from '@components/links';
 import { callBilling, callCalendar, callDashboard } from '@/lib/bff';
 import type { TrialState } from '@/lib/types';
 import { getMe } from '@/lib/me';
@@ -13,6 +15,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const { me } = result;
   const isAdmin = me.role === 'admin';
   const asked = (await searchParams).view;
+  // An admin's dashboard is the admin portal. The student and teacher dashboards are only a simulation, opened from the avatar menu (?view=).
+  if (isAdmin && asked !== 'student' && asked !== 'teacher') redirect(`${usersUiUrl}/admin/teachers`);
   const view: View = isAdmin ? (asked === 'teacher' ? 'teacher' : 'student') : me.role === 'teacher' ? 'teacher' : 'student';
 
   const { status, json } = await callDashboard<{ student?: StudentData; teacher?: TeacherData; error?: { message?: string } }>('GET', `/v1/dashboard?view=${view}`);

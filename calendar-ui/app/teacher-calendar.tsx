@@ -5,6 +5,7 @@ import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
+import type { DateClickArg } from '@fullcalendar/interaction';
 import type { DateSelectArg, DatesSetArg, EventClickArg, EventContentArg, EventDropArg, EventInput } from '@fullcalendar/core';
 import type { EventResizeDoneArg } from '@fullcalendar/interaction';
 import type { CalendarEvent, CalendarSettings, Me, Participant, Person, Student } from '@/lib/calendar';
@@ -217,6 +218,12 @@ export default function TeacherCalendar({ me, staleRole = false }: { me: Me; sta
     else setForm((f) => ({ ...f, date: ymd(d), time: hm(d), duration: f.category === 'trial' ? 30 : dragged(info, d) ? Math.max(5, Math.round((info.end.getTime() - d.getTime()) / 60000)) : f.duration })); // a trial class is always 30 minutes; a plain click (one snap step) keeps the form's length
     cal.current?.getApi().unselect(); // the placeholder is drawn from the form below, so changing the duration there moves it
   }
+
+  // On a touch screen a tap on an empty slot starts a new lesson there (FullCalendar only selects after a press-and-hold). With a mouse, `select` does it.
+  const tap = (info: DateClickArg) => {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    onSelect({ start: info.date, end: new Date(info.date.getTime() + 15 * 60_000), allDay: info.allDay } as DateSelectArg);
+  };
 
   // The slot being booked: drawn from the form, so it follows the date, start time and duration as they are changed.
   useEffect(() => {
@@ -446,6 +453,9 @@ export default function TeacherCalendar({ me, staleRole = false }: { me: Me; sta
                 eventSources={sources}
                 datesSet={onDates}
                 select={onSelect}
+                dateClick={tap}
+                selectLongPressDelay={150}
+                eventLongPressDelay={300}
                 eventClick={(a: EventClickArg) => { const ev = a.event.extendedProps.ev as CalendarEvent | undefined; if (ev) open(ev, a.el.getBoundingClientRect()); }}
                 eventDrop={move}
                 eventResize={move}

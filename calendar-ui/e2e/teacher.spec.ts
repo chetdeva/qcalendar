@@ -724,3 +724,27 @@ test('a mentor can decline a class request with a note, and it leaves the list',
   const mine = await calendarAs(request, await tokenFor(request, student)).call('GET', '/v1/class-requests/mine');
   expect(mine.body.requests.map((r: any) => [r.status, r.declineNote])).toEqual([['declined', 'Fully booked']]);
 });
+
+test.describe('on a phone', () => {
+  test('tapping an empty slot starts a new lesson there, and tapping a class opens it', async ({ browser, request }) => {
+    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'UTC' });
+    const teacher = await seed(request, 'teacher', 'Tess Teacher');
+    await (await calendarAs(request, await tokenFor(request, teacher))).create({ title: 'Algebra', start: at(10), durationMinutes: 60 });
+    const page = await openPage(context, request, teacher);
+
+    const event = page.locator('.fc-event', { hasText: 'Algebra' });
+    await event.scrollIntoViewIfNeeded();
+    const e = await event.boundingBox();
+    await page.touchscreen.tap(e!.x + e!.width / 2, e!.y + e!.height / 2);
+    await expect(page.getByRole('complementary', { name: 'Lesson details' })).toBeVisible();
+    await page.getByRole('button', { name: 'Close panel' }).click();
+
+    const lane = page.locator('.fc-timegrid-slot-lane[data-time="14:00:00"]');
+    await lane.scrollIntoViewIfNeeded();
+    const [col, slot] = [await page.locator('.fc-timegrid-col.fc-day-today').boundingBox(), await lane.boundingBox()];
+    await page.touchscreen.tap(col!.x + col!.width / 2, slot!.y + 4);
+    await expect(page.getByRole('complementary', { name: 'New lesson' })).toBeVisible();
+    await expect(field.start(page)).toHaveValue('14:00');
+    await context.close();
+  });
+});

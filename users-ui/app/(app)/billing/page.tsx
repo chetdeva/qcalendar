@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { callBilling } from '@/lib/bff';
 import type { BillingMe } from '@/lib/billing';
 import { getMe } from '@/lib/me';
@@ -11,11 +12,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
   const [result, sp] = await Promise.all([getMe(), searchParams]);
   if ('error' in result) return null; // the layout already shows the error
   const { me } = result;
-  if (me.role !== 'student') {
-    return (
-      <div className="bl"><div className="bl-in"><h1>Billing</h1><p className="bl-lead">Billing is for students. Teachers and admins have nothing to pay.</p></div></div>
-    );
-  }
+  if (me.role !== 'student') redirect('/profile'); // teachers and admins have nothing to pay, so there is no billing page for them
   const { status, json } = await callBilling<BillingMe>('GET', '/v1/billing/me');
   return (
     <div className="bl">

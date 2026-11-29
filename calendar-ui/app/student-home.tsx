@@ -5,6 +5,7 @@ import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
+import type { DateClickArg } from '@fullcalendar/interaction';
 import type { DateSelectArg, DatesSetArg, EventClickArg, EventContentArg, EventInput } from '@fullcalendar/core';
 import type { CalendarEvent, Me } from '@/lib/calendar';
 import { STATUS_LABEL } from '@/lib/format';
@@ -124,6 +125,11 @@ export default function StudentHome({ me, staleRole = false }: { me: Me; staleRo
     setSlot({ start, end });
     cal.current?.getApi().unselect(); // FullCalendar's own selection stays out of the way so another slot can be picked; the chosen one is drawn below
   };
+  // On a touch screen a tap on a slot picks it (FullCalendar only selects after a press-and-hold). With a mouse, `select` does it.
+  const tap = (info: DateClickArg) => {
+    if (!window.matchMedia('(pointer: coarse)').matches || !picking || (chooser && !mentor) || info.date.getTime() <= Date.now()) return;
+    onPick({ start: info.date, end: info.date, allDay: info.allDay } as DateSelectArg);
+  };
   async function sendRequest() {
     if (!slot) return;
     setError('');
@@ -206,6 +212,8 @@ export default function StudentHome({ me, staleRole = false }: { me: Me; staleRo
                 snapDuration="00:15:00"
                 selectAllow={(s) => s.start.getTime() > Date.now()}
                 select={onPick}
+                dateClick={tap}
+                selectLongPressDelay={150}
                 editable={false}
                 slotDuration="01:00:00"
                 slotLabelContent={slotLabel}

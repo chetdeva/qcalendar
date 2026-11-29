@@ -50,6 +50,7 @@ export function AppHeader({ current, name, role, left, afterBrand, right, menu, 
           <div className="qh-menu">
             <a href={`${usersUiUrl}/profile`} aria-current={tab('account')}>Account</a>
             {role === 'student' && <a href={`${usersUiUrl}/billing`}>Billing</a>}
+            {role === 'admin' && <><a href={`${dashboardUrl}/?view=student`}>View as student</a><a href={`${dashboardUrl}/?view=teacher`}>View as teacher</a></>}
             {menu}
             <form action={`${usersUiUrl}/auth/signout`} method="post"><button type="submit">Sign out</button></form>
           </div>

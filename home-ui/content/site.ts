@@ -41,7 +41,7 @@ export const nav = [
 export const hero = {
   banner: { lead: 'Personalized 1:1 learning', range: 'Grades 1–10', free: 'First class free! ✨' },
   eyebrow: 'Premier 1:1 mathematical coaching',
-  title: ['Confidence', 'unlocked.'],
+  title: ['Online math coaching that builds', 'confidence.'],
   pills: [
     { icon: '★★★★★', text: '5-star parent reviews', tone: 'sun' },
     { icon: '🇺🇸', text: 'USA and global maths curriculum coaching', tone: 'sky' },
@@ -166,12 +166,11 @@ export const fill = (s: string) => s.replaceAll('{brand}', BRAND);
 
 // Prices come from billing.plans (checked in production 2026-10-31): 15 one-hour classes a month. Update here if the plans change.
 export const pricing = {
-  from: '$20',
   note: 'Your first class is free. After that, plans start at $300 a month for 15 classes, billed monthly.',
   plans: [
-    { grades: 'Grades 1–5', monthly: '$300', perClass: '$20' },
-    { grades: 'Grades 6–8', monthly: '$350', perClass: 'about $23' },
-    { grades: 'Grades 9–10', monthly: '$400', perClass: 'about $27' },
+    { grades: 'Grades 1–5', monthly: '$300' },
+    { grades: 'Grades 6–8', monthly: '$350' },
+    { grades: 'Grades 9–10', monthly: '$400' },
   ],
 };
 

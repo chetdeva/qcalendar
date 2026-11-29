@@ -5,7 +5,7 @@ const WA = '919119571369';
 test('renders every section, the real content and the header links', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/Quanttoria/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Confidence\s+unlocked\./);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Online math coaching that builds\s+confidence\./);
   await expect(page.getByText('MathExcellence')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /tailored approach/ })).toBeVisible();
   await expect(page.locator('#how-it-works ol > li')).toHaveCount(4);

@@ -33,9 +33,16 @@ export const pages: SeoPageData[] = [
     h1: 'Online math tutoring for Grades 3–5',
     intro: 'Book a free first class for live 1:1 online math tutoring in Grades 3–5. We use pictures and step-by-step practice to help your child make sense of multiplication, division, fractions, and word problems from their Common Core schoolwork.',
     gradeTopics: [
-      { grade: 3, description: 'Use arrays to understand multiplication and division, place simple fractions on a number line, and draw models for word problems.' },
-      { grade: 4, description: 'Use area models for multi-digit multiplication and fraction bars to compare fractions and find equivalent fractions.' },
-      { grade: 5, description: 'Add and subtract fractions with different denominators, work with decimals, and break multi-step word problems into smaller questions.' },
+      { grade: 3, description: 'Use arrays to understand multiplication and division, place simple fractions on a number line, and draw models for word problems. We also cover area, perimeter and telling time.' },
+      { grade: 4, description: 'Use area models for multi-digit multiplication and fraction bars to compare fractions and find equivalent fractions. We work with tenths and hundredths as decimals, measure and draw angles, and convert units.' },
+      { grade: 5, description: 'Add and subtract fractions with different denominators, multiply and divide fractions, work with decimals to the hundredths, divide with two-digit divisors, and find volume. We also plot points on the coordinate plane and break multi-step word problems into smaller questions.' },
+    ],
+    challenges: [
+      'Fractions. A fraction is a new kind of number, and common ideas feel backwards: many children think 1/8 is bigger than 1/4 because 8 is bigger than 4.',
+      'Multi-digit multiplication and long division. These need place value and the basic facts to be secure, and one slip early on spoils the whole answer.',
+      'Decimals. Reading 0.45 and 0.5 correctly depends on place value, which is easy to miss when it was only memorized.',
+      'Word problems. Reading the problem, choosing the operation and checking the answer are three separate skills, and children often need help with the first two.',
+      'Confidence. This is often when a child first decides they are “bad at math”, so a few early wins matter as much as the method.',
     ],
     example: {
       title: 'Worked example: adding fractions with fraction bars',
@@ -46,11 +53,17 @@ export const pages: SeoPageData[] = [
         'Split the second bar into four equal parts and shade one. Combine the shaded amounts: 2/4 + 1/4 = 3/4 cup.',
       ],
     },
-    who: ['4th and 5th graders struggling with fractions or long division', 'Children who know the facts but freeze on word problems', 'Kids ready for more challenge than the classroom gives'],
+    who: ['4th and 5th graders struggling with fractions or long division', 'Children who know the facts but freeze on word problems', 'Children whose homework takes much longer than it used to', 'Kids who say “I’m bad at math” or avoid showing their work', '5th graders who want a strong start before middle school math', 'Kids ready for more challenge than the classroom gives'],
     lesson: ['Review of last week’s homework, mistakes treated as clues', 'A visual model of the new idea, such as fraction bars or area diagrams', 'Word problems built step by step until your child can do them alone', 'A short note to you on what to practice'],
     faq: [
       { q: 'Do you follow what my child’s school is teaching?', a: 'Yes. We follow Common Core and your state’s standards and can work alongside the current unit or fill earlier gaps.' },
       { q: 'Can you help with 4th grade fractions?', a: 'Fractions are one of the most common reasons families come to us. We use bars, number lines and real-world sharing before any rules.' },
+      { q: 'What math do 3rd, 4th and 5th graders learn?', a: 'Third grade focuses on multiplication, division and early fractions. Fourth grade adds multi-digit multiplication, equivalent fractions and decimals. Fifth grade covers fractions with different denominators, decimals, long division and volume. We follow whichever your child’s school teaches.' },
+      { q: 'My child is stuck on fractions. Where do you start?', a: 'We start with pictures: bars, number lines and sharing a real object. Once your child can show why two fractions are equal, we move to the written rules, so they know what each step means.' },
+      { q: 'Can you help with homework?', a: 'Yes. Bring the homework to the class and we use it to teach the method behind it, so your child can do the next problem alone.' },
+      { q: 'Can you help before a state math test?', a: 'Yes. Tell us your state and the test date on the booking form, and we plan the classes around the topics and question types your child will see.' },
+      { q: 'How often should we meet?', a: 'Classes are one hour. Most families start with one or two a week, and we adjust as your child’s confidence grows.' },
+      { q: 'Is online tutoring as good as in person for young children?', a: 'For one-to-one teaching, yes. The teacher sees your child’s working on a shared screen, asks questions as they go, and keeps lessons short and varied. Younger children usually settle in within a class or two, and you are welcome to sit nearby.' },
     ],
   },
   {

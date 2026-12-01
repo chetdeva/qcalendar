@@ -1,0 +1,204 @@
+# Quanttoria build history (reconstructed from git; original prompts not recoverable locally)
+
+- 2026-10-03 5097ae86 Add initial README
+- 2026-10-03 2aa191e5 Fix typo in README: recieve -> receive
+- 2026-10-04 7111c59f Ignore .DS_Store
+- 2026-10-04 e1c7f09c Add calendar-service: booking API with Google Calendar sync
+- 2026-10-04 e922e9b3 Add calendar-ui: Next.js calendar front end for calendar-service
+- 2026-10-04 e210f16e Merge pull request #1 from chetdeva/calendar-service-and-ui
+- 2026-10-04 59f1383d Add users-service: shared accounts, roles and invitations on Supabase
+- 2026-10-04 57106843 calendar-ui: rename icon.tsx to ui-icon.tsx so production builds work
+- 2026-10-04 86564a23 Add users-ui: sign up, login and account management on Supabase Auth
+- 2026-10-04 1593da68 calendar-service: multi-user calendars, group classes and invitation emails
+- 2026-10-04 d334024d calendar-ui: run e2e tests against the multi-user calendar-service
+- 2026-10-04 2a1c70c0 calendar-service: remove the legacy single-owner mode
+- 2026-10-04 f079b703 calendar-ui: real logins, role-based views and a student picker
+- 2026-10-05 b3e6975a users-service: decide who may browse users from the database, not the token
+- 2026-10-05 f127ab27 users-ui: offer to change the role when inviting an existing account
+- 2026-10-05 fa1c92a0 calendar-ui: explain a role change that the login token has not caught up with
+- 2026-10-07 46c8ab97 setup docker
+- 2026-10-07 24829dc0 Add home-ui
+- 2026-10-07 c6b8151b Make website look like v0 quanttoria.com
+- 2026-10-07 21770b7b Merge pull request #2 from chetdeva/calendar-ui-logins
+- 2026-10-07 9e5ead60 Merge pull request #3 from chetdeva/home-ui
+- 2026-10-07 53d1589a Make home-ui responsive on mobile
+- 2026-10-07 964bd6fb Merge pull request #4 from chetdeva/home-ui-mobile
+- 2026-10-09 fb4de4c7 users-ui: build redirects from the public address when behind a reverse proxy
+- 2026-10-09 48ce34a8 Add AWS deployment: one EC2 instance with Docker Compose and Caddy
+- 2026-10-15 3438bf0c home-ui: calmer visual revamp, tidy copy
+- 2026-10-15 03d4d188 calendar-ui: show My classes to teachers, open New lesson over it
+- 2026-10-15 de6d92c4 Merge pull request #5 from chetdeva/deploy-aws
+- 2026-10-15 04667697 Merge pull request #6 from chetdeva/calendar-ui-teacher-classes
+- 2026-10-15 b1e20de5 Merge pull request #7 from chetdeva/home-ui-revamp
+- 2026-10-15 7fe7eba1 calendar-ui: one row per hour in the calendar grid, like Google Calendar
+- 2026-10-15 1c6241b3 users-service: POST /v1/users/lookup returns name and email for known ids
+- 2026-10-15 292b6af1 calendar-service: contacts and chat-policy endpoints
+- 2026-10-15 17cad086 chat-service: generic conversations, members and messages
+- 2026-10-15 64d1e23e chat-ui: student-teacher chat page
+- 2026-10-15 d6374bba Deploy chat-service and chat-ui: compose, Caddy chat.<domain>, docs
+- 2026-10-15 4fdade2e calendar-ui: Chat link in the header menu
+- 2026-10-15 d8eb0606 calendar-service: decline with a note and time-change requests
+- 2026-10-15 4df2e9b0 calendar-ui: decline with a note and request a new time in My classes
+- 2026-10-15 d4ad6ed8 compose: give calendar-ui CHAT_API_URL
+- 2026-10-15 3f25c59d calendar-ui: one row per hour in the calendar grid, like Google Calendar
+- 2026-10-17 4946dba6 home-ui: restyle the home page to the Figma design
+- 2026-10-17 baec325c Merge pull request #10 from chetdeva/home-ui-figma-redesign
+- 2026-10-17 e3a57e87 Merge pull request #8 from chetdeva/calendar-ui-hourly-grid
+- 2026-10-17 96e855ea Merge pull request #9 from chetdeva/chat-service-and-ui
+- 2026-10-17 c6f5ae7f Merge pull request #11 from chetdeva/class-invite-responses
+- 2026-10-17 13cc2f5e dashboard-service: sample data for the student and teacher dashboards
+- 2026-10-17 fb702a14 dashboard-ui: student and teacher dashboards from the Figma design
+- 2026-10-17 78c0cea1 Dashboard is the default landing page; Dashboard links in the other apps
+- 2026-10-17 359e1960 Deploy dashboard-service and dashboard-ui: compose, Caddy dashboard.<domain>, docs
+- 2026-10-26 53b6e82c users-service: key-protected endpoint for a student's guardian email
+- 2026-10-26 818969f6 dashboard-service: real data in place of the sample data
+- 2026-10-26 be973c91 dashboard-ui: dashboards on real data, plus a task page for students
+- 2026-10-26 d66b30e3 Wire dashboard-service to its database, calendar, users and mail; shared service key
+- 2026-10-26 67a0e7d6 components-ui: shared Quanttoria header (logo, role chip, tabs, avatar menu)
+- 2026-10-26 499939a0 dashboard-ui: use the shared header; drop Launch Live Classroom and AI Practice; e2e starts from a clean cache
+- 2026-10-26 3ef83a56 users-ui: use the shared header on the account pages
+- 2026-10-26 3a2679b4 chat-ui: use the shared header
+- 2026-10-26 98f412d0 calendar-ui: use the shared header in place of the user menu
+- 2026-10-26 24020792 Build the shared header into every UI image; add the missing NEXT_PUBLIC_*_URL build args
+- 2026-10-26 436985ba components-ui: shared site footer with the support email line
+- 2026-10-26 644ca5d2 users-ui: new login/signup screens from Figma, Quanttoria page title, no blue focus box
+- 2026-10-26 ff0ec8d3 home-ui: use the shared site footer; wire components-ui
+- 2026-10-26 19685c02 Add NEXT_PUBLIC_HOME_URL build arg for users-ui
+- 2026-10-26 05ce702d Merge branch 'dashboard-data': dashboard, shared header/footer, new login screens
+- 2026-10-26 df1a1b34 dashboard-service: accept PDF submissions, files up to 5 MB
+- 2026-10-26 f0c34257 dashboard-ui: attach a picture or PDF; show PDFs as an Open link
+- 2026-10-26 42c0d471 dashboard-service: store uploaded files in Cloudflare R2 or S3 when FILES_BUCKET is set
+- 2026-10-26 ad3c4893 Pass the FILES_* settings to dashboard-service; document them
+- 2026-10-26 0c2a028f Merge branch 'r2-storage': PDF submissions, files stored in Cloudflare R2
+- 2026-10-26 1f856fa7 components-ui: Assignments tab is a link for every role; optional assignmentsHref
+- 2026-10-26 ea9df9d8 dashboard-ui: teacher Assignments page with Assign Task and Grading Queue, moved off the dashboard
+- 2026-10-26 0d75346d dashboard-ui: move My Assignments, Practice & Feedback from the student dashboard to the Assignments page
+- 2026-10-27 09630378 users-ui: redesign the student and teacher profile page from the Stitch designs
+- 2026-10-27 35936540 dashboard-ui, chat-ui: use the shared site footer
+- 2026-10-27 1fd313ac calendar-ui: use the shared site footer
+- 2026-10-27 e0c54107 calendar-ui: add padding around the calendar
+- 2026-10-27 88a090f4 users-service: profile pictures in a private Supabase Storage bucket (owner only), log the cause of upstream errors
+- 2026-10-27 235a04ad components-ui: header shows the person's profile picture when they have one
+- 2026-10-27 d8c6df80 users-ui: change and remove your profile picture on the Account page
+- 2026-10-27 42539432 calendar-ui, chat-ui, dashboard-ui: pass the profile picture to the shared header
+- 2026-10-27 2c9cdfae users-ui: short time zone list on the profile page
+- 2026-10-27 4bf0f59c All apps: the same page title and tab icon as the Quanttoria website
+- 2026-10-27 247d2349 Merge branch 'profile-redesign': teacher assignments, profile page and picture, shared footer and title
+- 2026-10-28 7d95a2cd billing-service: plans, subscriptions and lesson credits behind a swappable payment gateway
+- 2026-10-28 7373a53b users-service: student grade (price band), set at signup, once per school year, admin override
+- 2026-10-28 e891392a calendar-service: tutoring lessons cost each student one class; cancel, remove and decline give it back
+- 2026-10-28 c94b41b8 users-ui: grade on signup, plan and billing page, billing and gateway webhook routes
+- 2026-10-28 ed971a44 Compose, env and deploy notes for the opt-in billing service
+- 2026-10-28 9e7e4a10 billing-service: Cashfree and Razorpay adapters, grade band names, annual top-up keeps paid months after cancel
+- 2026-10-28 a8583139 users-ui: Cashfree checkout page, e2e band keys
+- 2026-10-28 d8bbf642 Compose and deploy notes for the Cashfree and Razorpay gateways
+- 2026-10-28 db0070c5 billing-service: free-class and subscribe prompts, price bands, trial end time, Cashfree first charge in a day
+- 2026-10-28 cb7b1b9d calendar-service: free class requests, lesson end time sent to billing
+- 2026-10-28 086e2d40 components-ui: Billing link in the student menu, free-class and subscribe cards
+- 2026-10-28 41384b6f users-ui: monthly and annual cards side by side, prices by grade, Billing menu moves to the shared header
+- 2026-10-28 b5b02db5 calendar-ui: student nudge cards, teacher list of free class requests
+- 2026-10-28 eedacf31 dashboard-ui: student nudge cards
+- 2026-10-28 6b40bccd Compose: billing and calendar URLs for the student nudge cards
+- 2026-10-29 b91240ae calendar-service: trial request picks a time, teacher confirms it, 30-minute trial class, trial session type
+- 2026-10-29 c1b3491a dashboard-service: label the trial session type
+- 2026-10-29 7abd9eaa components-ui: get-started menu in the header, role tag under the logo, trial class wording
+- 2026-10-29 cd2ca8d5 users-ui: selectable plan cards, trial class wording
+- 2026-10-29 7381d9ec calendar-ui: pick a trial class time on the calendar, teacher confirm and change time, Trial session type, no Office Hr option, white calendar
+- 2026-10-29 1a12b85b dashboard-ui: get-started menu in the header
+- 2026-10-29 98984a5f calendar-ui: teacher sees trial requests as dashed 30-minute slots, booking placeholder follows the form and can be dragged, Change time scrolls to the slot
+- 2026-10-29 d0e8eff5 dashboard-ui: remove emoji from the dashboard headings
+- 2026-10-29 93b286f4 users-ui: remove emoji from the login and signup pages
+- 2026-10-29 1746e8b4 calendar-service: Google Meet links for video classes (one shared Google account, no guests), Jitsi as the fallback
+- 2026-10-29 319b3e4d docker-compose: pass the Google Meet settings to calendar-service
+- 2026-10-30 39484bb5 billing-service: admin route for spendable credits of many people at once
+- 2026-10-30 2c2401ad calendar-service: admin summary of upcoming classes and active students per person
+- 2026-10-30 672b4ba9 users-ui: admin portal with Teachers and Students tabs, admin and teacher sign-in pages
+- 2026-10-30 89558f0b docker-compose: users-ui reaches calendar-service for the admin tables
+- 2026-10-30 64f8394a calendar-service: assign a student to a teacher, with history and email notices; assigned pairs count as contacts
+- 2026-10-30 638c8ec7 users-ui: assign teachers to students from the admin Teachers and Students tabs
+- 2026-10-30 061a7711 calendar-service: admins are asked before scheduling outside a teacher's working hours
+- 2026-10-30 d03292a1 calendar-ui: admins view one teacher's or student's calendar, schedule from the assigned teacher, and are warned outside working hours
+- 2026-10-30 750b9e94 users-ui: View calendar links in the admin tables
+- 2026-10-30 f40b4ebe billing-service: admin credit adjustments with history, teacher earnings, rates and payouts
+- 2026-10-30 38169c55 calendar-service: report each taught student seat to billing as a teacher earning
+- 2026-10-30 3fd16a8b users-ui: credit and payout panels in the admin Teachers and Students tabs
+- 2026-10-30 f5cfd003 components-ui: an admin's Dashboard tab is the admin portal
+- 2026-10-30 631e8eb3 calendar-service: filter classes by several students at once
+- 2026-10-30 bbc59522 calendar-ui: admin Filters dialog next to Quick Add Lesson, with several students
+- 2026-10-30 72a58a44 users-ui: Dashboard tab highlighted on the admin pages
+- 2026-10-30 54019280 Merge pull request #12 from chetdeva/admin-portal-billing-trials
+- 2026-10-31 202c72c8 deploy: cap memory of every prod container
+- 2026-10-31 68f6f47c deploy: README for the us-west-1 server and building off-server
+- 2026-10-31 467d0454 Merge pull request #13 from chetdeva/prod-memory-caps
+- 2026-10-31 870461c2 calendar-service: save the website's free-class requests and email the teacher and the parent
+- 2026-10-31 9b40e480 home: SEO phase 0-1, honest reviews, privacy/terms, search metadata
+- 2026-10-31 f52ad307 Merge remote-tracking branch 'origin/leads-backend' into deploy-seo-leads
+- 2026-10-31 75095e3b leads: website form saves requests via its own narrow key
+- 2026-10-31 af92f407 home: SEO phase 2, grade and goal pages, FAQ, price table
+- 2026-10-31 31ea4c45 SEO phase 3: optional Plausible analytics, admin list of website requests
+- 2026-10-31 544287e1 home: use Cloudflare Web Analytics instead of Plausible
+- 2026-10-31 c3a1576a home: Cloudflare Web Analytics snippet as a module, token in deploy notes
+- 2026-10-31 84c939ec Merge pull request #15 from chetdeva/deploy-seo-leads
+- 2026-11-01 66cb9d52 Upgrade Next.js 16.4.0 to 16.4.3 in all five web apps
+- 2026-11-01 e941f423 Merge pull request #16 from chetdeva/upgrade-next-16.4.3
+- 2026-11-01 69fe2822 calendar-ui: lesson dialog for new and existing classes, slot shows its time window, students' local times
+- 2026-11-01 3d0930c4 Save the browser's time zone on first sign-in when a profile has none
+- 2026-11-01 7e4f5b98 calendar-ui: show a student's local class time with a zone name or city, not a raw GMT offset
+- 2026-11-01 6b4c86c2 billing: only a Trial lesson can be the free class; tutoring needs a subscription
+- 2026-11-01 1e85e4fb calendar-ui: booked class blocks fit a one-hour slot, with title and time readable at every column width
+- 2026-11-01 9c25c7ee calendar-ui: more padding inside booked class blocks
+- 2026-11-01 2b9abfc8 calendar-ui: lesson dialog opens beside the clicked slot or class, closes after Save changes; dates follow the time zone; invite buttons on one line
+- 2026-11-01 c98e2d7f calendar-ui: lesson dialog fits the window and scrolls inside; dialog styles moved out of the small-screen media query
+- 2026-11-01 1e7332a6 Move the teacher's mentor profile from the dashboard to the Account page
+- 2026-11-01 1a753db3 Merge pull request #17 from chetdeva/calendar-dialog-and-student-times
+- 2026-11-01 f8108f38 Add a GitHub Actions workflow to test, build arm64 images, push to GHCR and deploy
+- 2026-11-01 89f336e0 Merge pull request #18 from chetdeva/github-actions-deploy
+- 2026-11-02 abcf6d90 CI: create the git-ignored data/ folder before running service tests
+- 2026-11-02 791ee409 Merge pull request #19 from chetdeva/fix-ci-data-dir
+- 2026-11-10 432cf412 deploy/README: first full deploy from GitHub Actions and rollback
+- 2026-11-10 3e357f14 Deploy workflow: treat services=all (the default) as every service
+- 2026-11-10 335b4c47 Merge pull request #21 from chetdeva/fix-all-services
+- 2026-11-10 ea9a1e76 Merge pull request #20 from chetdeva/docs-actions-first-full-deploy
+- 2026-11-10 67f9cf17 Deploy workflow: retry the image push up to three times
+- 2026-11-10 302098da Merge pull request #22 from chetdeva/retry-push
+- 2026-11-10 4d7b5054 Deploy workflow: check the build secrets, keep the previous image, roll back if the site check fails; README
+- 2026-11-10 3506ccf3 Merge pull request #23 from chetdeva/workflow-guards
+- 2026-11-10 3bbad547 Deploy workflow: remove untagged images after a successful deploy
+- 2026-11-10 9b69a01c Merge pull request #24 from chetdeva/prune-images
+- 2026-11-11 635ecf4f Sign-in: an app's home page as the return address lands on the dashboard; deep links are kept
+- 2026-11-11 721d528b Merge pull request #25 from chetdeva/login-lands-on-dashboard
+- 2026-11-12 bb10a710 Razorpay: our own checkout page that returns to Plan & billing, Manage payment method opens the subscription page, subscription details on the plan card
+- 2026-11-12 2c43a559 Payment history: follow each payment from checkout to paid, failed or cancelled
+- 2026-11-12 acf5b7b1 Plan & billing: a payment result card that follows the payment (confirming, successful with a Find a mentor button, failed, not completed)
+- 2026-11-12 e092354f Payment success card: Find a mentor scrolls to the mentor finder, plus a Schedule your first class button to the calendar
+- 2026-11-12 bda42cab Students ask mentors for classes; mentors approve with a meeting link; dashboard shows the free class and a Subscribe card
+- 2026-11-12 6ba36278 Merge pull request #26 from chetdeva/mentor-class-requests
+- 2026-11-12 c391b2f7 Billing: Monthly is preselected, the Annual card crosses out the full-year price; softer Subscribe card on the dashboard
+- 2026-11-12 644c2620 Chat: search people by name or email; students message a mentor from the mentor card; mentors only for students with a plan
+- 2026-11-12 be6f84e4 Merge branch 'subscribe-card-and-monthly-default' into message-a-mentor
+- 2026-11-12 6a9b9ee9 Merge pull request #27 from chetdeva/message-a-mentor
+- 2026-11-13 7b61becf Payment history: View invoice link to the gateway's hosted invoice
+- 2026-11-13 06ca04a8 Merge pull request #28 from chetdeva/payment-invoices
+- 2026-11-13 c8ce5e23 Sign-in and app pages: title names the product (Online Math Tutoring for Kids)
+- 2026-11-13 b40dad2c Merge pull request #29 from chetdeva/app-title
+- 2026-11-13 e92b7509 Dashboard: no free trial class offer for a student who already has a plan
+- 2026-11-13 a8101d35 Deploy: a failed image pull now fails the run (an '&&' inside the loop hid 'no space left on device'); prune and show disk space first
+- 2026-11-14 3cb75ebb Deploy: untag the pulled sha image so old releases do not pile up on the server
+- 2026-11-14 940f3c05 Merge pull request #31 from chetdeva/deploy-fail-on-pull-error
+- 2026-11-14 673682a0 Merge pull request #30 from chetdeva/hide-trial-when-subscribed
+- 2026-11-25 c54e6aa9 Home copy: coach instead of tutor, no per-class prices, drop reviews that name another company
+- 2026-11-25 9ce51c44 Merge pull request #32 from chetdeva/home-copy-edits
+- 2026-11-29 0ff898ad Teachers have no billing page, admins land on the admin portal, calendar works by touch
+- 2026-11-29 6df0628a Merge pull request #33 from chetdeva/role-fixes
+- 2026-11-29 d94bb1bc Home: Blogs tab and section with the grade and goal links, moved out of the FAQ
+- 2026-11-29 0549406e Merge pull request #34 from chetdeva/blogs-tab
+- 2026-11-29 184f2d16 Home: keyword H1, drop per-class prices from grade pages and llms.txt
+- 2026-11-29 da8be017 Merge pull request #35 from chetdeva/seo-fixes
+- 2026-11-29 0838a14a SEO: tutoring titles and grade topics for Grades 3-8, Math Tutoring nav, middle school links
+- 2026-11-29 a2a35184 Merge pull request #36 from chetdeva/seo-tutoring-pages
+- 2026-11-29 7df89a30 Grades 9-10 page: grade topics, why it's hard, worked proof, 8 FAQs
+- 2026-11-29 680095ba Merge pull request #37 from chetdeva/grades-9-10-content
+- 2026-11-29 a5e7de59 Grades 6-8 page: why it's hard, more topics, 8 FAQs
+- 2026-11-29 a5afd5cd Merge pull request #38 from chetdeva/grades-6-8-content
+- 2026-11-30 0faf7ce3 Grades 3-5 page: why it's hard, more topics, 8 FAQs
+- 2026-11-30 3c7acff8 Merge pull request #39 from chetdeva/grades-3-5-content

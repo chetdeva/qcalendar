@@ -13,7 +13,7 @@ export type SeoPageData = {
 export const pages: SeoPageData[] = [
   {
     slug: 'grades-1-2', short: 'Grades 1–2', plan: 0,
-    linkLabel: 'Math Tutoring for Grades 1–2',
+    linkLabel: 'Math Coaching for Grades 1–2',
     title: 'Online Math Coach for Grades 1-2 | Quanttoria',
     description: '1-on-1 online math coaching for 1st and 2nd graders: number sense, addition, subtraction and place value taught with pictures and play. First class free.',
     h1: 'Online math coaching for Grades 1–2',
@@ -27,7 +27,7 @@ export const pages: SeoPageData[] = [
   },
   {
     slug: 'grades-3-5', short: 'Grades 3–5', plan: 0,
-    linkLabel: 'Math Tutoring for Grades 3–5',
+    linkLabel: 'Math Coaching for Grades 3–5',
     title: 'Online Math Tutoring for Grades 3–5 | Quanttoria',
     description: 'Live 1:1 online math tutoring for 3rd through 5th grade. Get Common Core help with multiplication, division, fractions, and word problems. First class free.',
     h1: 'Online math tutoring for Grades 3–5',
@@ -68,7 +68,7 @@ export const pages: SeoPageData[] = [
   },
   {
     slug: 'grades-6-8', short: 'Grades 6–8', plan: 1,
-    linkLabel: 'Middle School Math Tutoring',
+    linkLabel: 'Middle School Math Coaching',
     title: 'Online Math Tutoring for Grades 6–8 | Quanttoria',
     description: 'Live 1:1 online math tutoring for Grades 6–8. Get help with Common Core ratios, pre-algebra, equations, or early Algebra 1. Book a free first class.',
     h1: 'Online math tutoring for Grades 6–8',
@@ -108,7 +108,7 @@ export const pages: SeoPageData[] = [
   },
   {
     slug: 'grades-9-10', short: 'Grades 9–10', plan: 2,
-    linkLabel: 'High School Math Tutoring for Grades 9–10',
+    linkLabel: 'High School Math Coaching for Grades 9–10',
     title: 'Online Math Tutoring for Grades 9–10 | Quanttoria',
     description: 'Live 1:1 online math tutoring for 9th and 10th graders in Algebra 1, Geometry, and Algebra 2. Get help with equations, functions, and proofs.',
     h1: 'Online math tutoring for Grades 9–10',

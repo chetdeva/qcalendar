@@ -26,14 +26,14 @@ export const whatsappLink = (message: string = site.whatsappMessage) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const nav = [
-  { label: 'Why Quanttoria', href: '#why' },
+  { label: 'Why us', href: '#why' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Live classroom', href: '#classroom' },
-  { label: 'Meet our founder', href: '#tutor' },
-  { label: 'Why parents trust us', href: '#reviews' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Math Tutoring', href: '#blogs' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Meet us', href: '#tutor' },
+  { label: 'Why trust us', href: '#reviews' },
+  { label: 'FAQs', href: '#faq' },
+  { label: 'Math Coaching', href: '#blogs' },
+  { label: 'Contact us', href: '#contact' },
 ];
 
 // Layout and wording follow the Figma design. Numbers and credentials are only ones the site already stated

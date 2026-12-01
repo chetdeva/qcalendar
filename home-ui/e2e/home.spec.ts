@@ -245,7 +245,7 @@ test('mobile: section links move into a menu that opens, navigates and closes', 
   const menu = page.getByRole('navigation', { name: 'Mobile' });
   await expect(menu).toHaveCount(0);
   await header.getByRole('button', { name: 'Open menu' }).click();
-  for (const l of ['Why Quanttoria', 'How it works', 'Live classroom', 'Meet our founder', 'Why parents trust us', 'Contact']) await expect(menu.getByRole('link', { name: l })).toBeVisible();
+  for (const l of ['Why us', 'How it works', 'Live classroom', 'Meet us', 'Why trust us', 'Contact us']) await expect(menu.getByRole('link', { name: l })).toBeVisible();
   await menu.getByRole('link', { name: 'How it works' }).click();
   await expect(menu).toHaveCount(0); // closes after choosing
   await expect(page).toHaveURL(/#how-it-works$/);
@@ -305,13 +305,13 @@ test('"Book a free demo" animates on hover and press like the other primary butt
 
 const SEO_SLUGS = ['grades-1-2', 'grades-3-5', 'grades-6-8', 'grades-9-10', 'closing-gaps', 'confidence-and-math-anxiety', 'math-olympiad-coaching', 'common-core-math-help'];
 
-test('home has an FAQ, no price table, and a Math Tutoring section linking to every grade and goal page', async ({ page }) => {
+test('home has an FAQ, no price table, and a Math Coaching section linking to every grade and goal page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#faq details')).not.toHaveCount(0);
   await expect(page.locator('#faq .price')).toHaveCount(0);
   await expect(page.locator('#faq .seo-links')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Math Tutoring' })).toHaveAttribute('href', '#blogs');
-  await expect(page.getByRole('link', { name: 'Middle School Math Tutoring', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Math Coaching' })).toHaveAttribute('href', '#blogs');
+  await expect(page.getByRole('link', { name: 'Middle School Math Coaching', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
   for (const s of SEO_SLUGS) await expect(page.locator(`#blogs a[href="/math-tutoring/${s}"]`)).toHaveCount(1);
   const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
   expect(JSON.parse(ld!)['@graph'].some((n: { '@type': string }) => n['@type'] === 'FAQPage')).toBe(true);

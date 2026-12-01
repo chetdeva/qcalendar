@@ -21,7 +21,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </nav>
         <header>
           <h1>Your profile</h1>
-          <p className="pf-lead">We keep this to a minimum: your name, email and time zone for effortless tutoring.</p>
+          <p className="pf-lead">We keep this to a minimum: your name, email and time zone for effortless coaching.</p>
         </header>
         {sp.welcome && <div className="alert alert-ok" role="status">Welcome to SyncSchedule. Your account is ready.</div>}
         {sp.updated === 'password' && <div className="alert alert-ok" role="status">Your password was updated.</div>}

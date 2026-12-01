@@ -166,7 +166,7 @@ test('scheduling for a teacher outside their working hours asks first; "Book any
   const page = await openPage(context, request, await seed(request, 'admin', 'Ada Admin'));
   await openForm(page);
   await teacherSelect(page).selectOption({ label: 'Tess Teacher' });
-  await page.getByRole('button', { name: 'Tutoring' }).click();
+  await page.getByRole('button', { name: 'Coaching' }).click();
   await page.getByRole('combobox', { name: /Students/ }).fill('sam');
   await page.getByRole('option', { name: /Sam Student/ }).click();
   await page.getByLabel('Event Title *').fill('Late class');

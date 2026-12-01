@@ -25,7 +25,7 @@ export function SideCards({ me }: { me: Me }) {
       <section className="pf-card">
         <h2>{student ? 'Need Math Help?' : 'Need Assistance?'}</h2>
         <p>{student ? 'Stuck on a tricky homework quest or prep problem?' : 'Having trouble matching student calendar zones or re-verifying credentials?'}</p>
-        {student && <button type="button" className="pf-cta" disabled title="Coming soon"><BotIcon size={18} /> Ask AI Math Tutor <small>Soon</small></button>}
+        {student && <button type="button" className="pf-cta" disabled title="Coming soon"><BotIcon size={18} /> Ask AI Math Coach <small>Soon</small></button>}
         {student
           ? <a className="pf-wide" href={chatUrl || '#'}><ChatIcon size={18} /> Message your coach</a>
           : <a className="pf-cta" href={whatsappLink} target="_blank" rel="noopener noreferrer"><ChatIcon size={18} /> Chat with School Operations</a>}

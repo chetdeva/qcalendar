@@ -328,7 +328,7 @@ test('each grade and goal page has one H1, its own title, a booking form and val
     JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
     expect(await page.locator('body').innerText()).not.toMatch(/\bmaths\b|personalised/i);
     if (s === 'closing-gaps' || s === 'common-core-math-help') {
-      await expect(page.locator('.seo p').getByRole('link', { name: 'middle school math tutoring', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
+      await expect(page.locator('.seo p').getByRole('link', { name: 'middle school math coaching', exact: true })).toHaveAttribute('href', '/math-tutoring/grades-6-8');
     }
   }
   expect(titles.size).toBe(SEO_SLUGS.length);
@@ -337,7 +337,7 @@ test('each grade and goal page has one H1, its own title, a booking form and val
   expect((await request.get('/math-tutoring/nope')).status()).toBe(404);
 });
 
-test('elementary and middle school tutoring pages show grade topics and worked examples', async ({ page }) => {
+test('elementary and middle school coaching pages show grade topics and worked examples', async ({ page }) => {
   for (const [slug, grades, example, answer] of [
     ['grades-3-5', [3, 4, 5], 'adding fractions with fraction bars', '3/4 cup'],
     ['grades-6-8', [6, 7, 8], 'solving a ratio with a double number line', '9 servings need 6 cups'],
@@ -345,8 +345,8 @@ test('elementary and middle school tutoring pages show grade topics and worked e
   ] as const) {
     await page.goto(`/math-tutoring/${slug}`);
     const band = `Grades ${grades[0]}–${grades.at(-1)}`;
-    await expect(page).toHaveTitle(`Online Math Tutoring for ${band} | Quanttoria`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Online math tutoring for ${band}`);
+    await expect(page).toHaveTitle(`Online Math Coaching for ${band} | Quanttoria`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Online math coaching for ${band}`);
     await expect(page.locator('.seo .lede')).toContainText('free first class');
     for (const grade of grades) {
       await expect(page.getByRole('heading', { name: `Grade ${grade}`, exact: true })).toBeVisible();

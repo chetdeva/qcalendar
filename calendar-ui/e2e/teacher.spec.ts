@@ -84,7 +84,7 @@ test.describe('creating a class', () => {
     await expect(page.getByRole('option', { name: /Invite/ })).toHaveCount(0);
   });
 
-  test('Create stays disabled until the form is valid; students are only required for tutoring', async ({ context, request }) => {
+  test('Create stays disabled until the form is valid; students are only required for coaching', async ({ context, request }) => {
     await seed(request, 'student', 'Ann Student');
     const page = await openPage(context, request, await seed(request, 'teacher', 'Tess Teacher'));
     await openForm(page);
@@ -104,7 +104,7 @@ test.describe('creating a class', () => {
     await expect(field.create(page)).toBeDisabled();
     await page.getByRole('button', { name: 'Personal' }).click();
     await expect(field.create(page)).toBeEnabled(); // a personal block needs no students
-    await page.getByRole('button', { name: 'Tutoring' }).click();
+    await page.getByRole('button', { name: 'Coaching' }).click();
     await expect(field.create(page)).toBeDisabled();
     await field.date(page).fill('');
     await page.getByRole('button', { name: 'Personal' }).click();
@@ -310,7 +310,7 @@ test.describe('the top bar and free times', () => {
     await t.create({ title: 'B', start: at(13), durationMinutes: 60, category: 'office_hours' });
     const page = await openPage(context, request, teacher);
     await expect(page.getByText('• 2 classes this week')).toBeVisible();
-    await expect(page.getByText('2h Tutoring')).toBeVisible();
+    await expect(page.getByText('2h Coaching')).toBeVisible();
     await expect(page.getByText('1h Office hours')).toBeVisible();
     await expect(page.getByText('3 hrs')).toBeVisible();
   });
@@ -556,7 +556,7 @@ test('a trial class offers only 30 minutes; other session types choose freely', 
   await page.getByRole('button', { name: 'Trial' }).click();
   await expect(page.getByRole('group', { name: 'Duration' }).getByRole('button')).toHaveText(['30m']); // only 30 minutes on offer
   await expect(field.duration(page, 30)).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Tutoring' }).click();
+  await page.getByRole('button', { name: 'Coaching' }).click();
   await expect(page.getByRole('group', { name: 'Duration' }).getByRole('button')).toHaveCount(4); // other types choose freely again
 });
 

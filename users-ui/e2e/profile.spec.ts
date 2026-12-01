@@ -94,7 +94,7 @@ test('a student sees the student wording and the linked parent card; Discard put
 });
 
 test('what is not built yet is marked and cannot be clicked; the dashboard link is in the breadcrumb', async ({ page }) => {
-  const ai = page.getByRole('button', { name: /Ask AI Math Tutor/ });
+  const ai = page.getByRole('button', { name: /Ask AI Math Coach/ });
   await expect(ai).toBeDisabled();
   await expect(ai).toHaveAttribute('title', 'Coming soon');
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Dashboard' })).toBeVisible();
@@ -109,7 +109,7 @@ test('a teacher sees the teacher wording, no parent card and a support chat', as
   await expect(page.getByText('appears on student dashboards')).toBeVisible();
   await expect(page.getByRole('heading', { name: /Linked Parent Account/ })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Chat with School Operations' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
-  await expect(page.getByRole('button', { name: /Ask AI Math Tutor/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Ask AI Math Coach/ })).toHaveCount(0);
 });
 
 test('no sideways scrolling from phone to desktop widths', async ({ page }) => {

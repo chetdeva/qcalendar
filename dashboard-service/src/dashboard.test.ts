@@ -58,7 +58,7 @@ test('upcoming classes come from the calendar: only the student\'s own, confirme
   const d = (await json(await s.call('GET', '/v1/dashboard'))).student;
   assert.deepEqual(d.sessions.map((x: any) => x.topic), ['Today', 'Later', 'Extra 1']);
   const [today, later] = d.sessions;
-  assert.deepEqual([today.badge, today.next, today.primary, today.who, today.whoNote], ['Starting Today', true, 'Join Classroom', 'Tess Teacher', 'Private tutoring']);
+  assert.deepEqual([today.badge, today.next, today.primary, today.who, today.whoNote], ['Starting Today', true, 'Join Classroom', 'Tess Teacher', 'Private coaching']);
   assert.equal(today.meetingUrl, 'https://meet.example.test/room');
   assert.equal(today.when, 'Today, 2:30 PM – 3:15 PM (45m)');
   assert.deepEqual([later.badge, later.primary, later.meetingUrl], ['Confirmed', 'View Details', null]); // no meeting link: nothing to join

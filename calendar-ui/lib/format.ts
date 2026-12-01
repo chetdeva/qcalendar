@@ -66,7 +66,7 @@ export function mergeSlots(slots: { start: string; end: string }[]): { start: st
 }
 
 export const CATEGORIES: Record<EventCategory, { label: string; short: string; badge: string; icon: string; color: string }> = {
-  tutoring: { label: 'Tutoring', short: 'Tutoring', badge: 'STUDENT', icon: 'student-badge', color: '#732de4' },
+  tutoring: { label: 'Coaching', short: 'Coaching', badge: 'STUDENT', icon: 'student-badge', color: '#732de4' },
   office_hours: { label: 'Office Hr', short: 'Office hours', badge: 'OFFICE HOURS', icon: 'gcal-badge', color: '#005bbf' },
   personal: { label: 'Personal', short: 'Personal', badge: 'PERSONAL', icon: 'restaurant', color: '#727785' },
   trial: { label: 'Trial', short: 'Trial class', badge: 'TRIAL', icon: 'student-badge', color: '#0b7a75' },

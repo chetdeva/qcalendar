@@ -196,7 +196,6 @@ export function Reviews() {
             <span className="icon-box icon-white" aria-hidden>💛</span>
             <div><h3>{reviews.banner.title} <span className="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></h3><p>{reviews.banner.sub}</p></div>
           </div>
-          <a className="btn btn-white btn-sm" href={site.reviewsSourceUrl} target="_blank" rel="noopener noreferrer">{reviews.all} <ExternalLink size={14} aria-hidden /></a>
         </div>
         <ul className="rev-list" aria-label="Parent reviews">
           {reviews.list.map((r, i) => (
@@ -209,6 +208,13 @@ export function Reviews() {
             </li>
           ))}
         </ul>
+        <div className="tp-collect">
+          <p>Had a class with us? Tell other parents how it went.</p>
+          {/* Trustpilot Review Collector: tp.widget.bootstrap.js (loaded in the layout) swaps this div for the widget; the link is the fallback. */}
+          <div className="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6b158a7f886ba2aea7476b13" data-style-height="52px" data-style-width="100%">
+            <a href="https://www.trustpilot.com/review/quanttoria.com" target="_blank" rel="noopener noreferrer">Review us on Trustpilot</a>
+          </div>
+        </div>
       </div>
     </section>
   );

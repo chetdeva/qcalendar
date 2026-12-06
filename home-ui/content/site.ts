@@ -133,7 +133,6 @@ export const reviews = {
     title: '5-star reviews of Princy’s teaching',
     sub: 'Parents wrote them on Trustpilot in 2022 and 2023, about our classes. Quanttoria’s own reviews are coming.',
   },
-  all: 'See them on Trustpilot',
   // Word for word, as the parent wrote them (spelling included), with the reviewer's Trustpilot name, date and a link to that review.
   list: [
     { name: 'Worldwidetraveler', date: 'Mar 2023', url: 'https://www.trustpilot.com/reviews/641b65dbd294dce647fba70e', text: 'Ms Princy Sugandh has been our son’s math teacher for the past year. We have seen our child’s math skill set improve considerably under her guidance. She is punctual, stern, helps him problem solve as well as encourages him to critically think before tackling problems. She has set high expectations for our child and puts a lot of efforts into her teaching each class. We are very grateful to having her as our son’s teacher, for her expertise and her commitment towards our child.' },

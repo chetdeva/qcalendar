@@ -394,3 +394,7 @@ h1 em img { position: absolute; left: 0; right: 0; bottom: -8px; width: 100%; he
 .legal.seo ol { padding-left: 22px; }
 .legal.seo dt { font-weight: 700; margin-top: 12px; }
 .legal.seo dd { margin: 4px 0 0; line-height: 1.6; }
+
+/* Trustpilot review collector under the reviews */
+.tp-collect { max-width: 420px; margin: 8px auto 0; text-align: center; display: grid; gap: 8px; }
+.tp-collect p { font-weight: 600; }

@@ -62,7 +62,7 @@ test('reviews are word for word, say where they come from, and link to their own
     await expect(link).toHaveAttribute('href', /^https:\/\/www\.trustpilot\.com\/reviews\/[0-9a-f]{24}$/);
     await expect(link).toHaveAttribute('rel', /noopener/);
   }
-  await expect(section.getByRole('link', { name: /See them on Trustpilot/ })).toHaveAttribute('href', /trustpilot\.com\/review\/byjusfutureschool\.com\?search=princy/);
+  await expect(section.getByRole('link', { name: /See them on Trustpilot/ })).toHaveCount(0);
   await expect(page.getByText('Rated 5 stars on Trustpilot')).toHaveCount(0);
 });
 
